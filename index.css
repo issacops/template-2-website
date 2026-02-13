@@ -1,0 +1,179 @@
+/* 
+  Glaze Dental Clinic (Pune) - Awwwards Boutique Design System
+  Theme: "The Mystery of Dentistry" - Powered by Glaze
+*/
+
+:root {
+    /* Enriched Mystery Palette */
+    --clr-bg: #040D12;
+    /* Deep Ink */
+    --clr-accent: #2DD4BF;
+    --clr-accent-dim: rgba(45, 212, 191, 0.1);
+    --clr-spectral: #059669;
+    /* Spectral Emerald */
+    --clr-cream: #F8FAFC;
+    --clr-glass: rgba(255, 255, 255, 0.02);
+    --clr-glass-border: rgba(255, 255, 255, 0.05);
+
+    --font-main: 'Plus Jakarta Sans', sans-serif;
+    --font-display: 'Plus Jakarta Sans', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+}
+
+/* --- Global Reset & Essentials --- */
+html {
+    scroll-behavior: smooth;
+    cursor: none;
+}
+
+body {
+    background-color: var(--clr-bg);
+    color: var(--clr-cream);
+    font-family: var(--font-main);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Visual Depth & Textures --- */
+.texture-soul {
+    position: relative;
+}
+
+.texture-soul::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    mix-blend-mode: soft-light;
+}
+
+.shadow-vault {
+    box-shadow:
+        0 10px 30px -5px rgba(0, 0, 0, 0.6),
+        0 20px 60px -10px rgba(0, 0, 0, 0.5),
+        inset 0 1px 1px rgba(255, 255, 255, 0.05);
+}
+
+.spectral-glow {
+    background: radial-gradient(circle at center, var(--clr-accent-dim) 0%, transparent 70%);
+}
+
+/* --- Typography - Mixed Stylings --- */
+.text-hero {
+    font-size: clamp(3.5rem, 13vw, 11rem);
+    line-height: 0.82;
+    letter-spacing: -0.05em;
+    font-weight: 800;
+}
+
+.text-hero span.italic-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 300;
+    letter-spacing: -0.02em;
+}
+
+.text-meta {
+    text-transform: uppercase;
+    letter-spacing: 0.25em;
+    font-size: 0.65rem;
+    font-weight: 800;
+    color: var(--clr-accent);
+}
+
+.italic-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+}
+
+/* --- Glassmorphism UI --- */
+.glass-panel {
+    background: var(--clr-glass);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border: 1px solid var(--clr-glass-border);
+    border-radius: 2.5rem;
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel:hover {
+    border-color: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.glass-nav-pill {
+    background: rgba(10, 31, 41, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+}
+
+/* --- Animations --- */
+.reveal-up {
+    animation: revealUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+@keyframes revealUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-float {
+    animation: float 20s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(20px, -30px) scale(1.02);
+    }
+}
+
+/* --- Custom Cursor --- */
+#cursor-dot {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: var(--clr-accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+#cursor-outline {
+    position: fixed;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+}
+
+/* --- Utilities --- */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+::selection {
+    background: var(--clr-accent);
+    color: var(--clr-bg);
+}
